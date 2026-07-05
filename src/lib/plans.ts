@@ -25,6 +25,7 @@ export interface AddOn {
   perUser: boolean;
   tooltip: string;
   stripeLookupKey: string;
+  stripeLookupKeyAnnual: string;
 }
 
 export const ANNUAL_DISCOUNT = 0.1;
@@ -211,6 +212,7 @@ export const addOns: AddOn[] = [
     tooltip:
       "Full monitoring, patching, and backup for a physical or virtual server, on-premises or in the cloud.",
     stripeLookupKey: "addon_server_monthly",
+    stripeLookupKeyAnnual: "addon_server_annual",
   },
   {
     id: "afterHours",
@@ -221,6 +223,7 @@ export const addOns: AddOn[] = [
     tooltip:
       "Extends helpdesk cover to 7am to 11pm weekdays plus weekend business hours for your whole team.",
     stripeLookupKey: "addon_afterhours_monthly",
+    stripeLookupKeyAnnual: "addon_afterhours_annual",
   },
   {
     id: "onsitePack",
@@ -231,6 +234,7 @@ export const addOns: AddOn[] = [
     tooltip:
       "Two pre-paid on-site hours each month at the member rate. Unused hours roll over one month. Most issues never need a visit.",
     stripeLookupKey: "addon_onsite_monthly",
+    stripeLookupKeyAnnual: "addon_onsite_annual",
   },
   {
     id: "haas",
@@ -241,6 +245,7 @@ export const addOns: AddOn[] = [
     tooltip:
       "A current business-grade laptop or desktop plus full management, replaced on a 3-year cycle. Indicative price; final quote depends on device spec.",
     stripeLookupKey: "addon_haas_monthly",
+    stripeLookupKeyAnnual: "addon_haas_annual",
   },
 ];
 

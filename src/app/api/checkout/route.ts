@@ -50,25 +50,32 @@ export async function GET(req: NextRequest) {
   const lookupKeys = [annual ? plan.stripeLookupKeyAnnual : plan.stripeLookupKeyMonthly];
   const addOnQuantities: Record<string, number> = {};
 
+  // Stripe Checkout cannot mix billing intervals in one subscription, so
+  // annual checkouts must use the annual add-on prices throughout.
+  const addOnKey = (id: string) => {
+    const a = addOns.find((x) => x.id === id)!;
+    return annual ? a.stripeLookupKeyAnnual : a.stripeLookupKey;
+  };
+
   if (servers > 0) {
-    const a = addOns.find((x) => x.id === "server")!;
-    lookupKeys.push(a.stripeLookupKey);
-    addOnQuantities[a.stripeLookupKey] = servers;
+    const key = addOnKey("server");
+    lookupKeys.push(key);
+    addOnQuantities[key] = servers;
   }
   if (afterHours) {
-    const a = addOns.find((x) => x.id === "afterHours")!;
-    lookupKeys.push(a.stripeLookupKey);
-    addOnQuantities[a.stripeLookupKey] = users;
+    const key = addOnKey("afterHours");
+    lookupKeys.push(key);
+    addOnQuantities[key] = users;
   }
   if (onsitePack) {
-    const a = addOns.find((x) => x.id === "onsitePack")!;
-    lookupKeys.push(a.stripeLookupKey);
-    addOnQuantities[a.stripeLookupKey] = 1;
+    const key = addOnKey("onsitePack");
+    lookupKeys.push(key);
+    addOnQuantities[key] = 1;
   }
   if (haasDevices > 0) {
-    const a = addOns.find((x) => x.id === "haas")!;
-    lookupKeys.push(a.stripeLookupKey);
-    addOnQuantities[a.stripeLookupKey] = haasDevices;
+    const key = addOnKey("haas");
+    lookupKeys.push(key);
+    addOnQuantities[key] = haasDevices;
   }
 
   const prices = await client.prices.list({

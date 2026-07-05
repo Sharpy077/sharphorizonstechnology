@@ -73,6 +73,21 @@ async function main() {
       });
       console.log(`Created price ${addon.stripeLookupKey}`);
     }
+
+    // Annual add-on prices exist because Stripe Checkout cannot mix billing
+    // intervals in one subscription; annual plans need annual add-ons.
+    if (!existingKeys.has(addon.stripeLookupKeyAnnual)) {
+      await stripe.prices.create({
+        product: product.id,
+        lookup_key: addon.stripeLookupKeyAnnual,
+        currency: "aud",
+        unit_amount: Math.round(addon.monthlyPrice * 12 * (1 - ANNUAL_DISCOUNT) * 100),
+        recurring: { interval: "year" },
+        tax_behavior: "exclusive",
+        nickname: `${addon.name} annual (10% off)`,
+      });
+      console.log(`Created price ${addon.stripeLookupKeyAnnual}`);
+    }
   }
 
   console.log("Stripe seeding complete.");
