@@ -1,0 +1,48 @@
+name: Outreach monitoring
+
+on:
+  schedule:
+    # Monitor every 6 hours
+    - cron: "0 */6 * * *"
+    # Weekly digest, Fridays 22:00 UTC (Saturday morning AEST)
+    - cron: "0 22 * * 5"
+  workflow_dispatch:
+
+jobs:
+  monitor:
+    if: github.event.schedule != '0 22 * * 5'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Run outreach monitor
+        run: npm run outreach:monitor
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_USER_AGENT: ${{ secrets.REDDIT_USER_AGENT }}
+
+  digest:
+    if: github.event.schedule == '0 22 * * 5' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Send weekly digest
+        run: npm run outreach:digest
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          DIGEST_EMAIL: ${{ secrets.DIGEST_EMAIL }}
+          NEXT_PUBLIC_SITE_URL: https://sharphorizons.tech

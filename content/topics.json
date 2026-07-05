@@ -1,0 +1,29 @@
+{
+  "topics": [
+    { "slug": "managed-it-support-cost-melbourne-2026", "title": "How much does managed IT support cost in Melbourne in 2026?", "intent": "cost", "notes": "Direct pricing answer with our numbers and market ranges" },
+    { "slug": "do-i-need-managed-it-5-person-business", "title": "Do I need managed IT support for a 5-person business?", "intent": "do-i-need", "notes": "Honest threshold guidance, when break-fix is fine" },
+    { "slug": "msp-vs-it-guy", "title": "MSP vs the one-man IT guy: what changes and when to switch", "intent": "comparison", "notes": "Single point of failure risk, coverage, documentation" },
+    { "slug": "essential-eight-cost-small-business", "title": "What does Essential Eight compliance cost a small business?", "intent": "cost", "notes": "Maturity Level 1 realistic costs and timeline" },
+    { "slug": "microsoft-365-business-premium-worth-it", "title": "Is Microsoft 365 Business Premium worth it for Australian SMBs?", "intent": "comparison", "notes": "Licence tier comparison with security value" },
+    { "slug": "m365-security-defaults-small-business", "title": "The Microsoft 365 security settings every small business should change today", "intent": "how-to", "notes": "MFA, legacy auth, sharing defaults, plain English" },
+    { "slug": "backup-requirements-australian-healthcare", "title": "Backup requirements for Australian healthcare practices, explained", "intent": "compliance", "notes": "Privacy Act, health records, RACGP guidance context" },
+    { "slug": "cyber-insurance-requirements-2026", "title": "What cyber insurers now require from Australian small businesses", "intent": "compliance", "notes": "MFA, EDR, backup as policy prerequisites" },
+    { "slug": "ransomware-recovery-cost-smb", "title": "What ransomware actually costs an Australian small business", "intent": "cost", "notes": "Real cost breakdown: downtime, recovery, notification" },
+    { "slug": "it-support-cost-per-user-explained", "title": "Per-user IT pricing explained: what you are actually paying for", "intent": "cost", "notes": "Break down the stack behind the PUPM number" },
+    { "slug": "break-fix-hidden-costs", "title": "The hidden costs of pay-as-you-go IT support", "intent": "comparison", "notes": "Downtime maths, incentive misalignment" },
+    { "slug": "do-i-need-a-server-2026", "title": "Does your small business still need a server in 2026?", "intent": "do-i-need", "notes": "Cloud-first honest answer, when servers remain" },
+    { "slug": "phishing-training-worth-it", "title": "Does security awareness training actually work?", "intent": "do-i-need", "notes": "Evidence-based, phishing simulation stats" },
+    { "slug": "mfa-rollout-small-business", "title": "Rolling out MFA without a staff revolt: a practical guide", "intent": "how-to", "notes": "Change management for 10-50 seat firms" },
+    { "slug": "it-onboarding-new-staff-checklist", "title": "The new starter IT checklist every small business needs", "intent": "how-to", "notes": "Joiner/leaver process, security implications" },
+    { "slug": "accountants-it-requirements-ato", "title": "IT requirements for accounting firms: what the ATO expects", "intent": "compliance", "notes": "DSP requirements, tax data security" },
+    { "slug": "law-firm-email-compromise", "title": "Why law firms are the top target for email compromise, and what to do", "intent": "compliance", "notes": "Trust account fraud, settlement redirection" },
+    { "slug": "medical-practice-it-downtime", "title": "What an hour of IT downtime costs a medical practice", "intent": "cost", "notes": "Appointment maths, patient impact, prevention" },
+    { "slug": "wifi-slow-office-fixes", "title": "Why your office Wi-Fi is slow, and the fixes that actually work", "intent": "how-to", "notes": "Common buying-intent search, practical triage" },
+    { "slug": "old-computers-costing-money", "title": "Your 6-year-old computers are costing more than new ones would", "intent": "cost", "notes": "Productivity drag maths, HaaS alternative" },
+    { "slug": "google-workspace-vs-microsoft-365-au", "title": "Google Workspace vs Microsoft 365 for Australian small business", "intent": "comparison", "notes": "Honest comparison, when each wins" },
+    { "slug": "it-questions-before-signing-msp", "title": "12 questions to ask before signing with any IT provider", "intent": "comparison", "notes": "Buyer empowerment, includes questions we want asked" },
+    { "slug": "notifiable-data-breach-smb-guide", "title": "The Notifiable Data Breaches scheme: a small business survival guide", "intent": "compliance", "notes": "When notification applies, how to prepare" },
+    { "slug": "windows-10-end-of-support-au", "title": "Windows 10 end of support: what Australian businesses must do now", "intent": "do-i-need", "notes": "Upgrade paths, ESU costs, hardware implications" },
+    { "slug": "it-budget-template-smb", "title": "A realistic IT budget template for a 10 to 50 person business", "intent": "cost", "notes": "Actionable budget lines with AUD ranges" }
+  ]
+}
