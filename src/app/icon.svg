@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#1457e1"/>
+  <path d="M8 42h48" stroke="#8ecdff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M18 42a14 14 0 0 1 28 0" fill="#eef7ff"/>
+  <text x="32" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#1457e1">SH</text>
+</svg>

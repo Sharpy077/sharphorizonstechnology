@@ -1,0 +1,48 @@
+name: Weekly content generation
+
+on:
+  schedule:
+    # Mondays 21:00 UTC (Tuesday morning AEST)
+    - cron: "0 21 * * 1"
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Number of drafts to generate"
+        default: "2"
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Generate draft posts
+        run: npm run content:generate -- --count ${{ github.event.inputs.count || '2' }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Open pull request with drafts
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: content/weekly-drafts
+          commit-message: "Add weekly generated blog drafts for review"
+          title: "Weekly blog drafts for review"
+          body: |
+            Automated draft blog posts generated from the topic queue.
+
+            Review checklist before merging:
+            - [ ] Facts and figures are accurate (no fabricated statistics)
+            - [ ] Australian English spelling throughout
+            - [ ] No em dashes
+            - [ ] Voice reads like a helpful Melbourne expert
+            - [ ] Move approved files from content/blog/drafts/ to content/blog/published/
+
+            Merging this PR does NOT publish anything. Posts only go live when
+            moved into the published folder.
+          add-paths: content/blog/drafts/

@@ -1,0 +1,41 @@
+name: Social drafts
+
+on:
+  schedule:
+    # Social posts for new articles, Wednesdays 21:00 UTC
+    - cron: "0 21 * * 3"
+    # Google Business Profile drafts, 1st of each month 21:00 UTC
+    - cron: "0 21 1 * *"
+  workflow_dispatch:
+
+jobs:
+  article-social:
+    if: github.event.schedule != '0 21 1 * *'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run social:generate
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEXT_PUBLIC_SITE_URL: https://sharphorizons.tech
+
+  gbp-drafts:
+    if: github.event.schedule == '0 21 1 * *' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/generate-gbp.ts
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}

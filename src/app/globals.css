@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-white text-ink-900 antialiased;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+.prose-basic h2 {
+  @apply mt-10 mb-4 text-2xl font-bold text-ink-950;
+}
+
+.prose-basic h3 {
+  @apply mt-8 mb-3 text-xl font-semibold text-ink-950;
+}
+
+.prose-basic p {
+  @apply mb-4 leading-relaxed text-ink-700;
+}
+
+.prose-basic ul {
+  @apply mb-4 list-disc space-y-2 pl-6 text-ink-700;
+}
+
+.prose-basic ol {
+  @apply mb-4 list-decimal space-y-2 pl-6 text-ink-700;
+}
+
+.prose-basic a {
+  @apply font-medium text-horizon-700 underline underline-offset-2 hover:text-horizon-800;
+}
+
+.prose-basic strong {
+  @apply font-semibold text-ink-900;
+}
+
+.prose-basic table {
+  @apply mb-4 w-full border-collapse text-sm;
+}
+
+.prose-basic th {
+  @apply border border-ink-200 bg-ink-50 px-3 py-2 text-left font-semibold;
+}
+
+.prose-basic td {
+  @apply border border-ink-200 px-3 py-2;
+}
+
+.prose-basic blockquote {
+  @apply mb-4 border-l-4 border-horizon-300 pl-4 italic text-ink-600;
+}
