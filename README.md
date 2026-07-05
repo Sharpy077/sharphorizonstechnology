@@ -100,6 +100,19 @@ affiliation disclosed.
 
 ## Deployment (Vercel)
 
+Automatic: every push to `main` (e.g. merging a PR) triggers `.github/workflows/deploy.yml`,
+which builds and deploys to Vercel production. It needs three repository secrets:
+
+- `VERCEL_TOKEN`: create at vercel.com/account/tokens
+- `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`: run `npx vercel link` locally once, then copy
+  both values from the generated `.vercel/project.json`
+
+Until those secrets exist the workflow skips with a warning instead of failing.
+Alternatively, connect the repo in the Vercel dashboard for Vercel-native git deploys and
+delete the workflow; do not run both or you will get duplicate deployments.
+
+Manual setup steps either way:
+
 1. Import the repo in Vercel. Framework preset: Next.js. No special build settings.
 2. Add environment variables from `.env.example` (production values). Minimum for a
    functional launch: `NEXT_PUBLIC_SITE_URL`, `DATABASE_URL`, `STRIPE_SECRET_KEY`,
