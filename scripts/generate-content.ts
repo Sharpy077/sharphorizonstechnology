@@ -106,7 +106,7 @@ Requirements:
     let mdx = block.text.trim();
     // Strip accidental code fences and enforce the no-em-dash rule mechanically.
     mdx = mdx.replace(/^```(?:mdx|markdown)?\n/, "").replace(/\n```$/, "");
-    mdx = mdx.replace(/—/g, ",").replace(/–/g, " to ");
+    mdx = mdx.replace(/\u2014/g, ",").replace(/\u2013/g, " to ");
 
     const outPath = path.join(DRAFTS_DIR, `${topic.slug}.mdx`);
     fs.writeFileSync(outPath, mdx + "\n");

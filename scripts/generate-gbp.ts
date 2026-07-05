@@ -56,7 +56,7 @@ Respond with ONLY valid JSON: {"posts": ["...", "...", "..."]}`,
   const parsed: { posts: string[] } = JSON.parse(
     text.text.replace(/^```json?\n/, "").replace(/\n```$/, "")
   );
-  const posts = parsed.posts.map((p) => p.replace(/—/g, ",").replace(/–/g, " to "));
+  const posts = parsed.posts.map((p) => p.replace(/\u2014/g, ",").replace(/\u2013/g, " to "));
 
   if (process.env.DATABASE_URL) {
     const sql = postgres(process.env.DATABASE_URL, { ssl: "prefer", max: 1 });

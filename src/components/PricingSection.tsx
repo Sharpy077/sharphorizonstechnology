@@ -314,7 +314,7 @@ export function PricingSection() {
                         {p.features.some((f) => f.name === feature.name) ? (
                           <span className="font-bold text-horizon-600" aria-label="Included">✓</span>
                         ) : (
-                          <span className="text-ink-300" aria-label="Not included">–</span>
+                          <span className="text-ink-300" aria-label="Not included">-</span>
                         )}
                       </td>
                     ))}

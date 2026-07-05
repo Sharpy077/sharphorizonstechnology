@@ -303,7 +303,7 @@ Respond with ONLY valid JSON:
   `;
 
   for (const draft of parsed.drafts ?? []) {
-    const clean = draft.text.replace(/—/g, ",").replace(/–/g, " to ");
+    const clean = draft.text.replace(/\u2014/g, ",").replace(/\u2013/g, " to ");
     await sql`
       insert into outreach_drafts (item_id, angle, draft)
       values (${row.id}, ${draft.angle ?? ""}, ${clean})

@@ -83,7 +83,7 @@ Respond with ONLY valid JSON: {"linkedin": "...", "x": "..."}`,
       continue;
     }
 
-    const scrub = (s: string) => s.replace(/—/g, ",").replace(/–/g, " to ");
+    const scrub = (s: string) => s.replace(/\u2014/g, ",").replace(/\u2013/g, " to ");
 
     if (sql) {
       for (const [platform, content_] of [
